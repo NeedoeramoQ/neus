@@ -1,0 +1,25 @@
+{
+ "contracts": {
+  "NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25",
+  "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc",
+  "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49",
+  "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba",
+  "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143",
+  "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f",
+  "NeusStaking": "0xD75DEdc295DC84ce69dDe698CE777B0525594d77"
+ },
+ "txs": {
+  "deploy_NEUS": "0xa0d646b5b464a43a02771b4022260d102cec092e1665560a26acc103641db21d",
+  "deploy_NEUSNFT": "0x493aef110a6e172369b79af52dceb5f5e6faf88e354897ce55464c5c49473701",
+  "deploy_WrappedNative": "0x4a26dd41df3a9aa2cd0d4fb9cafd46ef95b9bb4c492bd909143dd6fda196a284",
+  "deploy_NeusFactory": "0xdde52a32fbd3dac3813eb016a478c7f31c83cd99a640477a8ddfee3ae5581f20",
+  "createPair": "0x7b47cc7826168f1f04895923cb14242e7b24ce3ab10c6d8e2cc6a3cf68c8dbb0",
+  "deploy_NeusRouter": "0x61ef399b47b85b384b2c4d365e18d48e906936cd180249e4bd732996f206a603",
+  "deploy_NeusStaking": "0x012062fc0216ab40d67d2f27d316badda6e90c4a6584b89823331632cebbf03d",
+  "whitelist_pair": "0x39ffc1568279046e5ae00e1ba131a4bb1b42ecaadc5e1fd40503b9d455590ff9",
+  "whitelist_router": "0x939c900a97f43e1c6f3e37ccb9befdfd569b8abebb27e0b2cffe5a5aacffc568",
+  "whitelist_staking": "0xefd637bdfb22e6e7191ded994d1a1975700bc6b8f4f703a65e508744e2a1e369",
+  "mint_NEUS_1M": "0x2cbea2fdaa7fe2c128684c6084d794aecf54bdd11ded13121a9e7bdf7ae8a58f",
+  "mint_rewards_100k": "0xb132b607781d88e7898ded42772c147c1c03d2ed5a5128ad1ef80f9fb6f84da5"
+ }
+}

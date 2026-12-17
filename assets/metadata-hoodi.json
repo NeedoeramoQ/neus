@@ -1,0 +1,15 @@
+{
+ "name": "NEE Muse - NEUS",
+ "description": "Soulbound NEUS NFT of NEE Muse (tiger/lobster). Testnet only, non-transferable.",
+ "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJz48cmVjdCB3aWR0aD0nNTEyJyBoZWlnaHQ9JzUxMicgZmlsbD0nIzA4MDgwYScvPjxjaXJjbGUgY3g9JzI1NicgY3k9JzIyNicgcj0nMTkwJyBmaWxsPSdub25lJyBzdHJva2U9JyNkNGFmMzcnIHN0cm9rZS13aWR0aD0nMTQnLz48Y2lyY2xlIGN4PScyNTYnIGN5PScyNDAnIHI9JzEyMCcgZmlsbD0nI2Q0YWYzNycvPjxwb2x5Z29uIHBvaW50cz0nMTYwLDE3MCAxOTAsOTAgMjQwLDE1MCcgZmlsbD0nI2Q0YWYzNycvPjxwb2x5Z29uIHBvaW50cz0nMzUyLDE3MCAzMjIsOTAgMjcyLDE1MCcgZmlsbD0nI2Q0YWYzNycvPjxjaXJjbGUgY3g9JzIwNScgY3k9JzIzMCcgcj0nMTYnIGZpbGw9JyMwODA4MGEnLz48Y2lyY2xlIGN4PSczMDcnIGN5PScyMzAnIHI9JzE2JyBmaWxsPScjMDgwODBhJy8+PHBvbHlnb24gcG9pbnRzPScyMzIsMjg1IDI4MCwyODUgMjU2LDMxNScgZmlsbD0nIzA4MDgwYScvPjxlbGxpcHNlIGN4PSc5MicgY3k9JzQwMCcgcng9JzUyJyByeT0nNDAnIGZpbGw9JyNkYzNjMWUnLz48ZWxsaXBzZSBjeD0nNDIwJyBjeT0nNDAwJyByeD0nNTInIHJ5PSc0MCcgZmlsbD0nI2RjM2MxZScvPjx0ZXh0IHg9JzI1NicgeT0nNDc4JyBmb250LWZhbWlseT0nc2Fucy1zZXJpZicgZm9udC1zaXplPSc1NCcgZm9udC13ZWlnaHQ9J2JvbGQnIGZpbGw9JyNkNGFmMzcnIHRleHQtYW5jaG9yPSdtaWRkbGUnPk5FVVM8L3RleHQ+PC9zdmc+",
+ "attributes": [
+  {
+   "trait_type": "Soulbound",
+   "value": "Yes"
+  },
+  {
+   "trait_type": "Chain",
+   "value": "hoodi"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "chain": "robinhood",
+ "chainId": 46630,
+ "native": "ETH",
+ "explorer": "https://explorer.testnet.chain.robinhood.com",
+ "deployedAt": "2026-12-15T15:17:43.162Z",
+ "deployer": "0x27F3f617C96ab12e13E71e3a7FC283EE8fCeF2a5",
+ "contracts": {
+  "NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25",
+  "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc",
+  "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49",
+  "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba",
+  "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143",
+  "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f",
+  "NeusStaking": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3"
+ },
+ "txs": {
+  "deploy_NEUS": "0xfa46cf816c7fc441453f19b3c530fdd9f6c65bc2ab30ed6a3e0baeec60e8e755",
+  "deploy_NEUSNFT": "0x12b927c09b66404bf90816e0457b2a106664cd4033f9ac893bd3376f4fd77e1d",
+  "deploy_WrappedNative": "0x12983fcdcdb6dcea8986dab07c0deeb82943b3cdae53c52969ce86e044784321",
+  "deploy_NeusFactory": "0xc7c64312050fbf76da61ddb7a27aea906a196bb2a91bf2a7cf285adfb62e87b1",
+  "createPair": "0x92f7b631f0c88a2db5762fca2f99d588390c51695e6e6faa4a7aaeda6c75400a",
+  "deploy_NeusRouter": "0x364d0cf5936a698f3aee211d563b6befce0beada1fea23ad8be005d31ab70a79",
+  "deploy_NeusStaking": "0xfa2f545fec6e27082659e422adf45e83ea2c72bdf2924a53b62d2f369dff854f",
+  "whitelist_pair": "0xdd1727b8ac272beac702ca7eedaa6de8c2949905f306ee7ec920e38054d88fc9",
+  "whitelist_router": "0x84324e39910a55228b2b7dbac89bea944b86012de7142dd396701b0a6af5e2af",
+  "whitelist_staking": "0xe072d53d47d4e04aea0e70442748f9d3cb65b4977244550869a3914322c7ecac",
+  "mint_NEUS_1M": "0xad0078a2283a5b82b05fabe0ba3a4037e575fbbf5ecb10ef090f1f405934956a",
+  "mint_rewards_100k": "0xe231506b373429792403b176bb0f1e70a6f29ba32f1192b946bc6221a2704f38",
+  "mint_NFT": "0x5dd719359807e190d92c460cfb44990a1ae73091a6e1dc0b667c4022d57f75a0",
+  "approve_router_NEUS": "0x52c2bc7f00f17a83f34b60a5e9cf6c4d8168b4592e761e0b857c95db0a532c44",
+  "addLiquidity": "0x6ba49b38062ccde97db2046b1319b64a0e2f33bc759e2ecd0e2db072190e07f6",
+  "approve_staking_LP": "0xd03d55486e1f9b8669caa61de8c2c0f13f005c537f6c11ea21f049d8134e212d",
+  "stake_LP": "0x9fa43c58b6b2baf0db41880bcd9ae2dd2298c50ad967e464dd904b9e7df83a58",
+  "smoke_buy": "0x4e91da4c435410dd2cb12b1fd8ee059bc094e20b257b06f70a0c2c74733c6fa6"
+ },
+ "liqNative": "0.001",
+ "lpBalance": "9.999999999999999",
+ "stakedLP": "4.9999999999999995",
+ "balanceAfter": "0.00890323268485"
+}

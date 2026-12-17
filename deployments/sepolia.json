@@ -1,0 +1,46 @@
+{
+ "chain": "sepolia",
+ "chainId": 11155111,
+ "native": "ETH",
+ "explorer": "https://sepolia.etherscan.io",
+ "deployedAt": "2026-12-15T15:10:37.478Z",
+ "deployer": "0x27F3f617C96ab12e13E71e3a7FC283EE8fCeF2a5",
+ "contracts": {
+  "NEUS": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc",
+  "NEUSNFT": "0x970655D215d16B5f1be23B805Ee49649f85A5A49",
+  "WrappedNative": "0x6dF558093413648c0c0cC312F0c7522935DB34ba",
+  "NeusFactory": "0x7c802EdDb67E063FB0Dbf5F1283c807B93AA317E",
+  "NeusPair": "0x6EcF8885b0fD590b61d86BeAe0955FfC2067AB46",
+  "NeusRouter": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3",
+  "NeusStaking": "0x7cc41765433e9C716fDBcac039248Bc803B5F0C3"
+ },
+ "txs": {
+  "deploy_NEUS": "0xa0f1c5c9d4fe0bdb138fd11fe05db2bcc526b79ae6fa617dc8a1722f9c866570",
+  "deploy_NEUSNFT": "0x2f0bc23df7e0000285cb83a1284c6adea1fb05eadb9c307c09215a0252a10c21",
+  "deploy_WrappedNative": "0xa90184154910cfc16b8569abb0bb88c1f8367220785d32b2cd2e6364ff86a38a",
+  "deploy_NeusFactory": "0x3c9e72635835f14df4c5d199a9e7740354436a71ecd65590a04aca69ff855464",
+  "createPair": "0xf7365c7380ab131adaaec8742752ddef90c55ec67c2f8a46a0bbb235dee47461",
+  "deploy_NeusRouter": "0x4b7c45c24d5a346858c46ef40bbe49edf3fbec16be2451834328133a940592d3",
+  "mint_NEUS_1M": "0xc37ea76132929db2c54fc52fe3b5a05d257db61056538a340d2bea66efa16ea7",
+  "mint_NFT": "0x7171493e2760bb90b6cf7189188b3f3ae8688dc642a552f657aeff1913efd37f",
+  "whitelist_pair": "0xba1e29e6d34b18e88909f6d363705b1dbc5bf1b7bad06f12aa5dc45ad853733c",
+  "deploy_NeusStaking": "0x078c99c0f99dde9ec1dfec514a6046129831e10d8809392e319f3dc8e1ce2588",
+  "whitelist_staking": "0x94d662c8b17ec512e70a00b362a231c26d0575383ceb623dc8995c2deeb7f18b",
+  "mint_rewards_100k": "0xc4a11244a6e593314360fee25fdd764172ef20460f8095d37914106c27220332",
+  "approve_router_NEUS": "0x89c6037c996c86b8dc0da74a622d30b3228e1330056eff080aae41e8fef1b01d",
+  "addLiquidity": "0xb3b2dd18f66359d62b1c603346150119690f711edb609452155cd5a48fa95ee4",
+  "approve_staking_LP": "0xa87f3a97da27326f880a3bd4c4f078571d2451d0ec73fce5e9e686d7a3792ca8",
+  "stake_LP": "0x153ede7709f3c1a505206aaa241dd7267b946f6ba7cda5314826e9ac38b9301e",
+  "smoke_buy": "0x8344895c010fa2d4ef6c3e3ae866edcd66986f1a8338c917399495b1eb3a1d00",
+  "smoke_sell": "0xc29cad86f4101dc467635de05d110f6e9168778af1a6cde1c25b3216fa2313f1"
+ },
+ "liqNative": "0.002",
+ "lpBalance": "14.142135623730949488",
+ "stakedLP": "7.071067811865474744",
+ "reserves": [
+  "100000.0",
+  "0.002"
+ ],
+ "balanceAfter": "0.089946911208805142",
+ "note": "First staking 0x196512893e8c64Feed306701463021171165B502 abandoned (lp=0 due to stale RPC getPair read); replaced."
+}
