@@ -1,0 +1,166 @@
+{
+ "sepolia": {
+  "key": "sepolia",
+  "chainId": 11155111,
+  "nativeSymbol": "ETH",
+  "nativeDecimals": 18,
+  "rpcUrl": "https://ethereum-sepolia-rpc.publicnode.com",
+  "explorerUrl": "https://sepolia.etherscan.io",
+  "contracts": {
+   "NEUS": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc",
+   "NEUSNFT": "0x970655D215d16B5f1be23B805Ee49649f85A5A49",
+   "WrappedNative": "0x6dF558093413648c0c0cC312F0c7522935DB34ba",
+   "NeusFactory": "0x7c802EdDb67E063FB0Dbf5F1283c807B93AA317E",
+   "NeusPair": "0x6EcF8885b0fD590b61d86BeAe0955FfC2067AB46",
+   "NeusRouter": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3",
+   "NeusStaking": "0x7cc41765433e9C716fDBcac039248Bc803B5F0C3",
+   "NeusBridgeVault": "0xE59c561A29Cad5ECc7371c76f768B0b2F0751529"
+  }
+ },
+ "hoodi": {
+  "key": "hoodi",
+  "chainId": 560048,
+  "nativeSymbol": "ETH",
+  "nativeDecimals": 18,
+  "rpcUrl": "https://ethereum-hoodi-rpc.publicnode.com",
+  "explorerUrl": "https://hoodi.etherscan.io",
+  "contracts": {
+   "NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25",
+   "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc",
+   "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49",
+   "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba",
+   "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143",
+   "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f",
+   "NeusStaking": "0xD75DEdc295DC84ce69dDe698CE777B0525594d77",
+   "NeusBridgeVault": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3"
+  }
+ },
+ "litvm": {
+  "key": "litvm",
+  "chainId": 4441,
+  "nativeSymbol": "zkLTC",
+  "nativeDecimals": 18,
+  "rpcUrl": "https://rpc.testnet.liteforge.zeeve.net",
+  "explorerUrl": "https://explorer.testnet.liteforge.zeeve.net",
+  "contracts": {
+   "NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25",
+   "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc",
+   "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49",
+   "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba",
+   "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143",
+   "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f",
+   "NeusStaking": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3",
+   "NeusBridgeVault": "0xc17Ce4248a61E81bf1f2c88F6D3c3Ec8b044C205"
+  }
+ },
+ "dogeos": {
+  "key": "dogeos",
+  "chainId": 6281971,
+  "nativeSymbol": "DOGE",
+  "nativeDecimals": 18,
+  "rpcUrl": "https://rpc.testnet.dogeos.com",
+  "explorerUrl": "https://dogeos-testnet.l2scan.co",
+  "contracts": {
+   "NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25",
+   "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc",
+   "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49",
+   "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba",
+   "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143",
+   "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f",
+   "NeusStaking": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3",
+   "NeusBridgeVault": "0xE4BB920a77c5AdA8eE62138e0b6e8DC437Bd464f"
+  }
+ },
+ "celoSepolia": {
+  "key": "celoSepolia",
+  "chainId": 11142220,
+  "nativeSymbol": "CELO",
+  "nativeDecimals": 18,
+  "rpcUrl": "https://forno.celo-sepolia.celo-testnet.org",
+  "explorerUrl": "https://celo-sepolia.blockscout.com",
+  "contracts": {
+   "NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25",
+   "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc",
+   "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49",
+   "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba",
+   "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143",
+   "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f",
+   "NeusStaking": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3",
+   "NeusBridgeVault": "0x25ba72fec1Ce686C0ea170eC9b42DcDe7e885015"
+  }
+ },
+ "robinhood": {
+  "key": "robinhood",
+  "chainId": 46630,
+  "nativeSymbol": "ETH",
+  "nativeDecimals": 18,
+  "rpcUrl": "https://rpc.testnet.chain.robinhood.com",
+  "explorerUrl": "https://explorer.testnet.chain.robinhood.com",
+  "contracts": {
+   "NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25",
+   "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc",
+   "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49",
+   "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba",
+   "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143",
+   "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f",
+   "NeusStaking": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3",
+   "NeusBridgeVault": "0x25ba72fec1Ce686C0ea170eC9b42DcDe7e885015"
+  }
+ },
+ "elyon": {
+  "key": "elyon",
+  "chainId": 51516216,
+  "nativeSymbol": "ELN",
+  "nativeDecimals": 18,
+  "rpcUrl": "https://admintestnet.elyon.network/rpc",
+  "explorerUrl": "https://explorer.elyon.network",
+  "contracts": {
+   "NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25",
+   "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc",
+   "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49",
+   "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba",
+   "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143",
+   "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f",
+   "NeusStaking": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3",
+   "NeusBridgeVault": "0xb13fA5d73D89A863cA7D611c7310E44954379b12"
+  }
+ },
+ "arc": {
+  "key": "arc",
+  "chainId": 5042002,
+  "nativeSymbol": "USDC",
+  "nativeDecimals": 18,
+  "rpcUrl": "https://rpc.testnet.arc.io",
+  "explorerUrl": "https://explorer.testnet.arc.io",
+  "contracts": {
+   "NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25",
+   "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc",
+   "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49",
+   "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba",
+   "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143",
+   "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f",
+   "NeusStaking": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3",
+   "NeusBridgeVault": "0x1Fc5Dbf8360451f8A63C5296BABc79F21d77Eac6"
+  }
+ },
+ "tempo": {
+  "key": "tempo",
+  "chainId": 42431,
+  "nativeSymbol": "pathUSD",
+  "nativeDecimals": 6,
+  "rpcUrl": "https://rpc.moderato.tempo.xyz",
+  "explorerUrl": "https://explore.testnet.tempo.xyz",
+  "contracts": {
+   "NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25",
+   "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc",
+   "WrappedNative": "0x20c0000000000000000000000000000000000000",
+   "NeusFactory": "0x970655D215d16B5f1be23B805Ee49649f85A5A49",
+   "NeusPair": "0x46300D6f32dC009A23Cb0A363b162747ED2916B9",
+   "NeusRouter": "0x7c802EdDb67E063FB0Dbf5F1283c807B93AA317E",
+   "NeusStaking": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f",
+   "NeusBridgeVault": "0x72BE52808C9Fe404a87657374d39A411F9A76275"
+  },
+  "quoteToken": "0x20c0000000000000000000000000000000000000",
+  "quoteDecimals": 6
+ }
+}

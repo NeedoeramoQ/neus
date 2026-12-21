@@ -1,0 +1,14 @@
+import assert from "node:assert";
+import { CHAINS, CHAIN_KEYS, getReserves, quoteSwap, buildSwapTx, buildBridgeTx, buildStakeTx } from "../src/index.js";
+assert.equal(CHAIN_KEYS.length, 9);
+for (const k of CHAIN_KEYS) for (const a of Object.values(CHAINS[k].contracts)) assert.match(a, /^0x[0-9a-fA-F]{40}$/);
+const r = await getReserves("sepolia");
+assert.ok(r.neusReserve > 0n && r.quoteReserve > 0n, "sepolia reserves positive");
+const q = await quoteSwap("sepolia", "buy", "0.001");
+assert.ok(q.amountOut > 0n);
+const s = await buildSwapTx("sepolia", "buy", "0.001");
+assert.equal(s.chainId, 11155111); assert.ok(s.data.startsWith("0x")); assert.equal(s.value, 1000000000000000n);
+const b = buildBridgeTx("dogeos", "elyon", "1", "0x27F3f617C96ab12e13E71e3a7FC283EE8fCeF2a5");
+assert.equal(b.chainId, 6281971);
+assert.ok(buildStakeTx("arc", "0.1").data.startsWith("0x"));
+console.log("PASS sdk smoke:", { sepoliaNeus: r.neusReserveFormatted, quoteOut: q.amountOutFormatted });
