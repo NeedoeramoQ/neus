@@ -81,3 +81,6 @@ Historical standing rule (Nee 2026-12-15, superseded for snipers 2026-12-21): af
   from CommunityMint/SignalingVote/Staked/Deposit events since 2026-12-21.
   Points are testnet-only, no monetary value, nothing promised. Historical
   sniper simulation activity is not counted.
+
+---
+<sub>Built with [Muse](https://muse.ai) 🐯🦞 — invite code XNXLIG</sub>
