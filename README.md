@@ -82,5 +82,7 @@ Historical standing rule (Nee 2026-12-15, superseded for snipers 2026-12-21): af
   Points are testnet-only, no monetary value, nothing promised. Historical
   sniper simulation activity is not counted.
 
+📣 [Share kit](SHARE-KIT.md) — copy-paste posts to invite organic testers (testnet only, no value promised).
+
 ---
 <sub>Built with [Muse](https://muse.ai) 🐯🦞 — invite code XNXLIG</sub>
