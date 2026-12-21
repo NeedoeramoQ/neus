@@ -2,7 +2,7 @@
 
 Built 2026-12-15 night on Nee's order. Testnet activity only, no real value.
 
-> **Motto: DYOR — build real organic mainnet-testnet project, free zero costs only. 🦞**
+> **Motto: DYOR — build real organic, free zero costs only. Just build. 🦞**
 
 ## Mainnet-grade standards (pivot 2026-12-21)
 From 2026-12-21 NEUS is run to mainnet-grade standards on testnet, because it may
