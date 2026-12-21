@@ -1,0 +1,11 @@
+{
+ "sepolia": "sourcify verified exact_match external:etherscan,routescan,blockscout",
+ "hoodi": "sourcify verified exact_match external:etherscan,routescan,blockscout",
+ "litvm": "blockscout HTTP 200: {\"message\":\"OK\",\"result\":\"856b67ca53e3097ed779b3158a1d1f9242ffe7496b289c0a\",\"status\":\"1\"}",
+ "dogeos": "blockscout HTTP 200: {\"status\":\"1\",\"message\":\"OK\",\"result\":\"0xAe1c47b469e45e69013F54534d7a44383eA72a916b289c2b\"}",
+ "celoSepolia": "sourcify verified exact_match external:etherscan,blockscout",
+ "robinhood": "sourcify verified exact_match external:blockscout",
+ "elyon": "no keyless verifier known",
+ "arc": "sourcify verified exact_match external:blockscout",
+ "tempo": "sourcify verified exact_match external:"
+}

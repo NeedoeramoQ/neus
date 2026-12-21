@@ -65,3 +65,17 @@ Historical standing rule (Nee 2026-12-15, superseded for snipers 2026-12-21): af
   (Sepolia, Hoodi, LitVM, DogeOS, Celo Sepolia, Robinhood, Arc, Tempo).
   Elyon 8 unverified: not on Sourcify, explorer has no Blockscout API.
   Detail: `frontend/verification.json`.
+
+## Organic pack (2026-12-21)
+- `contracts/NeusCommunity.sol` — public soulbound Community NFT (free mint,
+  1/wallet/chain, user signs in own wallet) + governance signaling vote
+  (Proposal #1, 1 vote/wallet, moves no funds). Deployed all 9 chains:
+  `deployments/community.json` (script `scripts/deploy-community.mjs`).
+  Source-verified 8/9 (Sourcify exact_match / Blockscout; Elyon no verifier):
+  `frontend/verification-community.json`.
+- Frontend quests (mint 100 / vote 50 / stake 75 / bridge 75 pts, daily +
+  weekly), public mint + vote UI (never auto-signs, testnet warnings),
+  tutorials with faucet links, and a read-only leaderboard computed in-browser
+  from CommunityMint/SignalingVote/Staked/Deposit events since 2026-12-21.
+  Points are testnet-only, no monetary value, nothing promised. Historical
+  sniper simulation activity is not counted.

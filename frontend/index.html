@@ -76,6 +76,76 @@ or directly on the chain's Blockscout explorer. Click any contract address above
 <p class="muted">Reproduce: <code>python3 scripts/verify-contracts.py</code> in the
 <a href="https://github.com/NeedoeramoQ/neus">neus repo</a> — no API keys needed.</p>
 
+
+<h2>🎯 Quests — organic testnet activity</h2>
+<p>Real usage, no wash volume. Complete quests with <b>your own wallet</b> on any of the
+9 testnets. Points are <b>testnet-only, have no monetary value</b>, and promise nothing —
+they simply record honest participation, read from on-chain events.</p>
+<table>
+<tr><td>🪙 Mint</td><td>Mint your free soulbound Community NFT (1 per wallet per chain) — <b>100 pts</b></td></tr>
+<tr><td>🗳️ Vote</td><td>Signal on Proposal #1 below — <b>50 pts</b></td></tr>
+<tr><td>🥩 Stake</td><td>Stake LP in NeusStaking (add liquidity first via router) — <b>75 pts</b></td></tr>
+<tr><td>🌉 Bridge</td><td>Bridge native testnet token via NeusBridge (capped by vault balance) — <b>75 pts</b></td></tr>
+<tr><td>📅 Daily</td><td>Come back another day and do any quest on a different chain — streaks beat volume</td></tr>
+<tr><td>📆 Weekly</td><td>Complete quests on 3 different chains in one week — breadth beats repetition</td></tr>
+</table>
+
+<h2>🪙 Mint your Community NFT (free, testnet)</h2>
+<div class="warn"><b>Your wallet, your signature:</b> this page never auto-signs and never
+asks for a seed phrase or private key. You review and confirm every transaction in your
+own wallet. Testnet only — you pay only testnet gas, the NFT is soulbound and has
+<b>no monetary value</b>. Never send real funds.</div>
+<p>
+<label>Chain: <select id="mint-chain"></select></label>
+<button id="mint-btn">Mint Community NFT</button>
+<button id="vote-btn" class="secondary">Vote YES — Proposal #1</button>
+<button id="vote-no-btn" class="secondary">Vote NO</button>
+</p>
+<p class="muted"><b>Proposal #1 (signaling only, moves no funds):</b>
+“NEUS should stay organic-only and mainnet-grade on testnet until a clean redesign,
+audit and legal review.” One vote per wallet per chain.</p>
+<p id="mint-status" class="live"></p>
+<p class="muted" id="mint-supply"></p>
+
+<h2>🏆 Leaderboard (read-only, from chain events)</h2>
+<p class="muted">Computed live in your browser from <code>CommunityMint</code>,
+<code>SignalingVote</code>, <code>Staked</code> and bridge <code>Deposit</code> events
+since the community contracts deployed (2026-12-21). Historical sniper simulation
+activity is <b>not</b> counted. Points have no monetary value.</p>
+<p><button id="lb-btn" class="secondary">Load leaderboard</button> <span id="lb-status" class="muted"></span></p>
+<div id="leaderboard"></div>
+
+<h2>📚 Tutorials</h2>
+<h3>1. Get testnet gas (free)</h3>
+<ol>
+<li><b>Sepolia / Hoodi ETH:</b> <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener">Google Cloud Sepolia faucet</a> · <a href="https://faucet.quicknode.com/ethereum/sepolia" target="_blank" rel="noopener">QuickNode faucet</a></li>
+<li><b>Celo Sepolia CELO:</b> <a href="https://faucet.celo.org/celo-sepolia" target="_blank" rel="noopener">faucet.celo.org</a></li>
+<li><b>Arc USDC:</b> <a href="https://faucet.circle.com" target="_blank" rel="noopener">Circle faucet</a> (Arc testnet)</li>
+<li><b>Other chains:</b> use each project's official testnet faucet — links on their sites; never pay for testnet tokens, never enter a seed phrase on a faucet.</li>
+</ol>
+<h3>2. Mint your Community NFT (1 minute)</h3>
+<ol>
+<li>Install a wallet (e.g. MetaMask) and create a <b>fresh testnet wallet</b> — never use a wallet holding real funds for testnet experiments.</li>
+<li>Pick a chain above, click <b>Mint Community NFT</b>. Your wallet asks to add/switch to that testnet — check the chain name says testnet, then approve.</li>
+<li>Review the transaction: it calls <code>mint()</code> on that chain's NeusCommunity contract, value <b>0</b>. Confirm only if that matches.</li>
+<li>Done — 1 soulbound NFT per wallet per chain. Repeat on other chains for the weekly quest.</li>
+</ol>
+<h3>3. Vote (signaling)</h3>
+<ol><li>Same chain picker, click <b>Vote YES/NO</b>. It calls <code>vote(1, true/false)</code>, value 0, one vote per wallet. Signaling only — nothing executes.</li></ol>
+<h3>4. Stake LP</h3>
+<ol>
+<li>You need NEUS + wrapped native in the pair: add liquidity via the chain's NeusRouter (addresses on the cards above), then approve LP to NeusStaking and call <code>stake(amount)</code>.</li>
+<li>Rewards accrue in NEUS (testnet, no value); <code>claim()</code> collects, <code>withdraw(amount)</code> unstakes. Advanced — read the verified contract source first.</li>
+</ol>
+<h3>5. Bridge with NeusBridge</h3>
+<ol>
+<li>Check the destination vault balance on its card — payouts are capped by vault liquidity (1:1 minus 0.1%).</li>
+<li>Call <code>deposit(destChainId, recipient)</code> on the source vault with a small testnet amount. A relayer pays out on the destination chain.</li>
+<li>Start tiny. This is a testnet liquidity-pool bridge, not a canonical bridge — no real funds, ever.</li>
+</ol>
+<p class="muted">Safety: verify contract addresses from the cards above, check chain ID in your
+wallet before signing, and treat any DM offering “NEUS mainnet” or profit as a scam.</p>
+
 <h2>How it works</h2>
 <ul>
 <li><b>NEUS token</b> — soulbound ERC-20-style token (NEE Muse / NEUS, 18 decimals).</li>
@@ -137,4 +207,90 @@ $('#connect').onclick=async()=>{
   $('#wallet').textContent=' Connected (read-only): '+a[0];}
   catch(e){$('#wallet').textContent=' Connection declined.'}
 };
+
+// ---- Organic pack: community mint, signaling vote, leaderboard ----
+const COMMUNITY = {"sepolia": {"address": "0xf67Dd65B01C9bF5311c385F49605EfD5D19FF664", "block": 12380399}, "hoodi": {"address": "0xfe12FD167137E95701860b94C3bF8C3Ecbf6d7e5", "block": 4255113}, "litvm": {"address": "0x856B67ca53E3097ed779B3158A1d1F9242ffe749", "block": 83504597}, "dogeos": {"address": "0xAe1c47b469e45e69013F54534d7a44383eA72a91", "block": 10522370}, "celoSepolia": {"address": "0x61087D25C8D8dE87177E05EEAa92256486842ADE", "block": 44539363}, "robinhood": {"address": "0xAC972db0f373695170C77528cc4258EB833FB3B1", "block": 167331640}, "elyon": {"address": "0x6287a11EF6aE40c7Ec695bBdEd3A69965491DA2E", "block": 3270413}, "arc": {"address": "0x3b632618a212bD50E2c75392Fa31d49123FDeA28", "block": 78430893}, "tempo": {"address": "0x4816002e7a438e3c88de5Ef6d0f2B9f201D2baE2", "block": 50010568}};
+const SEL = {mint:'0x1249c58b', vote:'0xc9d27afe', hasMinted:'0x38e21cce', supply:'0x18160ddd',
+  voteCount:'0x688924a3'};
+const TOPIC = {mint:'0x2e3b1e53bca3fbc26d748005c2bfa326f9aca989c46aa247008c93d0c23f3969',
+  vote:'0x29a760724682f09a963ae970aa1b1e9fa3291f132de9a88694d5bc6fcabdb036',
+  staked:'0x9e71bc8eea02a63969f509818f2dafb9254532904319f9dbda79b67bd34a5f3d',
+  deposit:'0x195c4ed5d3f665af03763917a9d1c3db8c068cf39a9d9e4bd0298b4671a27343'};
+const mintSel = document.querySelector('#mint-chain');
+for (const c of CHAINS) if (COMMUNITY[c.key]) {
+  const o=document.createElement('option'); o.value=c.key; o.textContent=c.name; mintSel.appendChild(o);
+}
+const pad32 = v => BigInt(v).toString(16).padStart(64,'0');
+async function ensureChain(c){
+  if(!window.ethereum) throw new Error('No wallet found — install MetaMask or similar, use a fresh testnet wallet.');
+  await window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:'0x'+c.chainId.toString(16),chainName:c.name+' (NEUS testnet)',nativeCurrency:{name:c.native,symbol:c.native,decimals:18},rpcUrls:[c.rpc],blockExplorerUrls:[c.explorer]}]});
+  await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x'+c.chainId.toString(16)}]});
+  const a = await window.ethereum.request({method:'eth_requestAccounts'});
+  return a[0];
+}
+async function sendCommunity(data, label){
+  const c = CHAINS.find(x=>x.key===mintSel.value);
+  const st = document.querySelector('#mint-status');
+  try{
+    st.textContent = 'Switching to '+c.name+' (testnet)… check your wallet.';
+    const from = await ensureChain(c);
+    st.textContent = 'Review in your wallet: '+label+' on '+c.name+', value 0. Confirm only if it matches.';
+    const hash = await window.ethereum.request({method:'eth_sendTransaction',
+      params:[{from, to:COMMUNITY[c.key].address, value:'0x0', data}]});
+    st.innerHTML = 'Sent: <a href="'+c.explorer+'/tx/'+hash+'" target="_blank" rel="noopener">'+hash+'</a> — wait for confirmation, then load the leaderboard.';
+  }catch(e){ st.textContent = 'Not sent: '+(e.message||e); }
+}
+document.querySelector('#mint-btn').onclick = ()=>sendCommunity(SEL.mint,'mint()');
+document.querySelector('#vote-btn').onclick = ()=>sendCommunity(SEL.vote+pad32(1)+pad32(1),'vote(1,true)');
+document.querySelector('#vote-no-btn').onclick = ()=>sendCommunity(SEL.vote+pad32(1)+pad32(0),'vote(1,false)');
+async function refreshSupply(){
+  const c = CHAINS.find(x=>x.key===mintSel.value); if(!c) return;
+  try{
+    const [supply,yes,no] = await Promise.all([
+      rpc(c.rpc,'eth_call',[{to:COMMUNITY[c.key].address,data:SEL.supply},'latest']),
+      rpc(c.rpc,'eth_call',[{to:COMMUNITY[c.key].address,data:SEL.voteCount+pad32(1)+pad32(1)},'latest']),
+      rpc(c.rpc,'eth_call',[{to:COMMUNITY[c.key].address,data:SEL.voteCount+pad32(1)+pad32(0)},'latest'])]);
+    document.querySelector('#mint-supply').textContent =
+      c.name+': '+Number(BigInt(supply))+' community NFTs minted · Proposal #1: '+
+      Number(BigInt(yes))+' YES / '+Number(BigInt(no))+' NO · contract '+COMMUNITY[c.key].address;
+  }catch(e){ document.querySelector('#mint-supply').textContent = c.name+' RPC unreachable right now.'; }
+}
+mintSel.onchange = refreshSupply; refreshSupply();
+
+document.querySelector('#lb-btn').onclick = async ()=>{
+  const st=document.querySelector('#lb-status'), box=document.querySelector('#leaderboard');
+  st.textContent='Reading events from 9 chains…'; box.innerHTML='';
+  const scores = new Map();
+  const add=(addr,pts,what)=>{ if(!addr) return; addr=addr.toLowerCase();
+    const s=scores.get(addr)||{pts:0,acts:[]}; s.pts+=pts; s.acts.push(what); scores.set(addr,s); };
+  let okChains=0;
+  for(const c of CHAINS){
+    const comm=COMMUNITY[c.key]; if(!comm) continue;
+    const from='0x'+(comm.block||0).toString(16);
+    const jobs=[
+      {address:comm.address, topics:[TOPIC.mint], pts:100, what:'mint@'+c.key, topicIdx:1},
+      {address:comm.address, topics:[TOPIC.vote], pts:50, what:'vote@'+c.key, topicIdx:1},
+      {address:c.contracts.NeusStaking, topics:[TOPIC.staked], pts:75, what:'stake@'+c.key, topicIdx:1},
+      {address:c.vault, topics:[TOPIC.deposit], pts:75, what:'bridge@'+c.key, topicIdx:2},
+    ];
+    let chainOk=false;
+    for(const j of jobs){
+      try{
+        const logs=await rpc(c.rpc,'eth_getLogs',[{fromBlock:from,toBlock:'latest',address:j.address,topics:j.topics}]);
+        chainOk=true;
+        const seen=new Set();
+        for(const l of logs){ const who='0x'+l.topics[j.topicIdx].slice(26);
+          const k=who.toLowerCase()+j.what; if(seen.has(k)) continue; seen.add(k); add(who,j.pts,j.what); }
+      }catch(e){/* RPC log limits vary; skip honestly */}
+    }
+    if(chainOk) okChains++;
+  }
+  const rows=[...scores.entries()].sort((a,b)=>b[1].pts-a[1].pts).slice(0,25);
+  st.textContent='Read '+okChains+'/9 chains. '+scores.size+' wallets with quest activity since 2026-12-21.';
+  box.innerHTML = rows.length
+    ? '<table><tr><td>#</td><td>Wallet</td><td>Points</td><td>Quests</td></tr>'+
+      rows.map(([a,s],i)=>'<tr><td>'+(i+1)+'</td><td><code>'+a+'</code></td><td><b>'+s.pts+'</b></td><td class="muted">'+[...new Set(s.acts)].join(', ')+'</td></tr>').join('')+'</table>'
+    : '<p class="muted">No quest activity yet — be the first to mint above. 🐯</p>';
+};
+
 </script></body></html>

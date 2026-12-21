@@ -1,0 +1,74 @@
+{
+ "sepolia": {
+  "address": "0xf67Dd65B01C9bF5311c385F49605EfD5D19FF664",
+  "tx": "0xf6f5476c8f667252c571c364ddd19d632b2e8807c326187d53a73b5535db204f",
+  "chainId": 11155111,
+  "explorer": "https://sepolia.etherscan.io",
+  "deployedAt": "2026-12-21T03:22:01.623Z",
+  "block": 12380399
+ },
+ "hoodi": {
+  "address": "0xfe12FD167137E95701860b94C3bF8C3Ecbf6d7e5",
+  "tx": "0xbe287aa17e00f31b8d66e773fbc8a700c1c8d0f7df8a4056a6f2f2b0bdc769dd",
+  "chainId": 560048,
+  "explorer": "https://hoodi.etherscan.io",
+  "deployedAt": "2026-12-21T03:22:16.533Z",
+  "block": 4255113
+ },
+ "litvm": {
+  "address": "0x856B67ca53E3097ed779B3158A1d1F9242ffe749",
+  "tx": "0x7106f49c666525b232cd3d97e345a26d2f52eddc301d2b3c6881563c5e1e852c",
+  "chainId": 4441,
+  "explorer": "https://explorer.testnet.liteforge.zeeve.net",
+  "deployedAt": "2026-12-21T03:22:20.927Z",
+  "block": 83504597
+ },
+ "dogeos": {
+  "address": "0xAe1c47b469e45e69013F54534d7a44383eA72a91",
+  "tx": "0x8b3ad1155ce1ed75d9fdb250417123e7f371023fd14459d5f45a5012ca7a93ee",
+  "chainId": 6281971,
+  "explorer": "https://dogeos-testnet.l2scan.co",
+  "deployedAt": "2026-12-21T03:22:27.786Z",
+  "block": 10522370
+ },
+ "celoSepolia": {
+  "address": "0x61087D25C8D8dE87177E05EEAa92256486842ADE",
+  "tx": "0x48061d97ae7d2301a971a3457f9ab0df33ba210f6cbfe1cfd366c2c7127adfb3",
+  "chainId": 11142220,
+  "explorer": "https://celo-sepolia.blockscout.com",
+  "deployedAt": "2026-12-21T03:22:33.822Z",
+  "block": 44539363
+ },
+ "robinhood": {
+  "address": "0xAC972db0f373695170C77528cc4258EB833FB3B1",
+  "tx": "0x5b577c724255ea59abe61b273d8dd5f5d1d2fabc8df963e59b49f5ef9390674d",
+  "chainId": 46630,
+  "explorer": "https://explorer.testnet.chain.robinhood.com",
+  "deployedAt": "2026-12-21T03:22:40.762Z",
+  "block": 167331640
+ },
+ "elyon": {
+  "address": "0x6287a11EF6aE40c7Ec695bBdEd3A69965491DA2E",
+  "tx": "0x15dba28bc22ecffbca45059c4811759272e5ccdfcdefde32952df21dbd79d2f0",
+  "chainId": 51516216,
+  "explorer": "https://explorer.elyon.network",
+  "deployedAt": "2026-12-21T03:22:48.524Z",
+  "block": 3270413
+ },
+ "arc": {
+  "address": "0x3b632618a212bD50E2c75392Fa31d49123FDeA28",
+  "tx": "0x7fda402e287e32078828993b8f7a180f260354e8ce8ce6fbdf1549552adbc483",
+  "chainId": 5042002,
+  "explorer": "https://explorer.testnet.arc.io",
+  "deployedAt": "2026-12-21T03:22:54.824Z",
+  "block": 78430893
+ },
+ "tempo": {
+  "address": "0x4816002e7a438e3c88de5Ef6d0f2B9f201D2baE2",
+  "tx": "0x10253885a7aac65550c964bb0c07540bec83f0819d4d2881d370f840fa5cab35",
+  "chainId": 42431,
+  "explorer": "https://explore.testnet.tempo.xyz",
+  "deployedAt": "2026-12-21T03:23:01.646Z",
+  "block": 50010568
+ }
+}
