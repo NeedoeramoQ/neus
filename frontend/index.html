@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEUS — NEE Muse 🐯🦞 Testnet</title>
+<meta name="description" content="NEUS soulbound testnet token, NFT, V2 pools, LP staking and NeusBridge across 9 testnets. Testnet only, no real value.">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0d1117;color:#e6edf3;margin:0;line-height:1.55}
+a{color:#f0b429;text-decoration:none}a:hover{text-decoration:underline}code{font-size:.82em;word-break:break-all}
+.wrap{max-width:1100px;margin:0 auto;padding:2rem 1rem 4rem}.hero{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.hero img{width:160px;height:160px;border-radius:20px}h1{font-size:2.4rem;margin:.2rem 0}h2{margin-top:2.2rem}
+.badge{display:inline-block;border:1px solid #f0b429;color:#f0b429;border-radius:999px;padding:.15rem .7rem;font-size:.85rem}
+.warn{border:1px solid #f0b429;background:#221a05;border-radius:12px;padding:1rem 1.25rem;margin:1.2rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.card{border:1px solid #30363d;border-radius:14px;padding:1rem 1.15rem;background:#161b22}
+.card h3{margin:.2rem 0 .4rem}.muted{color:#9da7b3;font-size:.92rem}.live{font-variant-numeric:tabular-nums}
+button{background:#f0b429;color:#111;border:0;border-radius:8px;padding:.45rem .9rem;font-weight:600;cursor:pointer}
+button.secondary{background:#21262d;color:#e6edf3;border:1px solid #30363d}table{width:100%;border-collapse:collapse;font-size:.9rem}
+td{padding:.25rem 0;vertical-align:top}td:first-child{color:#9da7b3;padding-right:.6rem;white-space:nowrap}
+footer{margin-top:3rem;color:#9da7b3;font-size:.9rem}
+</style></head><body><div class="wrap">
+<div class="hero"><img src="neus-logo.png" alt="NEUS logo — tiger and lobster">
+<div><span class="badge">TESTNET ONLY · NO REAL VALUE</span>
+<h1>NEUS — NEE Muse 🐯🦞</h1>
+<p>A soulbound testnet token ecosystem built in the open: NEUS token, soulbound NFT,
+own Uniswap-V2-style factory / pair / router, LP staking, and NeusBridge
+(liquidity-pool bridge, 1:1 numeric, 0.1% fee) — live on <b>9 testnets</b>.</p>
+<p><a href="https://github.com/NeedoeramoQ/neus">GitHub: NeedoeramoQ/neus</a> ·
+<a href="https://needoeramoq.github.io">needoeramoq.github.io</a></p>
+<button id="connect" class="secondary">Connect wallet (read-only view)</button>
+<span id="wallet" class="muted"></span></div></div>
+
+<div class="warn"><b>⚠️ Testnet disclaimer:</b> NEUS exists only on test networks.
+It has no monetary value, is not for sale, and nothing here is financial advice.
+NEUS is <b>soulbound</b>: wallet-to-wallet transfers revert — only the whitelisted
+pair / router / staking contracts may move it, so it can live in its own pool.
+Never send real funds to any address on this page.</div>
+
+<h2>Live chains</h2>
+<p class="muted">Pair reserves and bridge-vault balances are read live in your browser
+from each chain's public RPC (read-only, no wallet needed). If an RPC is unreachable,
+that card says so instead of guessing.</p>
+<div class="grid" id="chains"></div>
+
+<h2>Add NEUS to your wallet</h2>
+<ol>
+<li>Switch your wallet to one of the 9 testnets above (chain IDs are on each card).</li>
+<li>Import token: use that chain's <b>NEUS</b> contract address from its card, symbol <code>NEUS</code>, decimals <code>18</code>.</li>
+<li>Or click “Add NEUS” on a card — it asks your wallet to add the chain + token. It never signs a transaction.</li>
+</ol>
+<p class="muted">Most chains share the same NEUS address
+<code>0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25</code> (same deployer + nonce);
+Sepolia differs — always copy from the card for the chain you are on.</p>
+
+<h2>Verified contracts ✅</h2>
+<p>63 of 71 contracts are source-verified (exact bytecode match, solc 0.8.26, optimizer 200 runs)
+via <a href="https://sourcify.dev">Sourcify</a> — which also propagates to Etherscan / Blockscout —
+or directly on the chain's Blockscout explorer. Click any contract address above to see its source.</p>
+<ul>
+<li>✅ Sepolia, Hoodi, Celo Sepolia, Robinhood, Arc, Tempo — Sourcify exact_match (8/8, Tempo 7/7)</li>
+<li>✅ LitVM — Blockscout “Pass - Verified” (8/8)</li>
+<li>✅ DogeOS — l2scan Blockscout verified source (8/8; Sourcify's DogeOS RPC cannot fetch bytecode)</li>
+<li>❌ Elyon — not verified: chain is not on Sourcify and its explorer has no Blockscout verification API (8 contracts)</li>
+</ul>
+<p class="muted">Reproduce: <code>python3 scripts/verify-contracts.py</code> in the
+<a href="https://github.com/NeedoeramoQ/neus">neus repo</a> — no API keys needed.</p>
+
+<h2>How it works</h2>
+<ul>
+<li><b>NEUS token</b> — soulbound ERC-20-style token (NEE Muse / NEUS, 18 decimals).</li>
+<li><b>NEUS NFT</b> — soulbound ERC-721 “NEE Muse - NEUS”, token #1, on-chain SVG metadata.</li>
+<li><b>Pool</b> — own V2 factory + NEUS/WrappedNative pair + router (add/remove liquidity).
+Tempo has no native token, so its pair is NEUS/pathUSD; Arc's native is USDC.</li>
+<li><b>LP staking</b> — stake LP, earn NEUS rewards (0.01 NEUS/sec reward rate, 100k NEUS fund).</li>
+<li><b>NeusBridge</b> — liquidity-pool bridge (not mint/burn): deposit native on one chain,
+a relayer pays out 1:1 minus 0.1% from the destination vault, capped by vault balance.</li>
+</ul>
+
+<footer>Built by Nee 🐯 with Muse 🦞 · Testnet builder activity only ·
+<a href="https://github.com/NeedoeramoQ">github.com/NeedoeramoQ</a></footer>
+</div>
+<script>
+const CHAINS = [{"key": "sepolia", "name": "Ethereum Sepolia", "chainId": 11155111, "native": "ETH", "explorer": "https://sepolia.etherscan.io", "rpc": "https://ethereum-sepolia-rpc.publicnode.com", "contracts": {"NEUS": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc", "NEUSNFT": "0x970655D215d16B5f1be23B805Ee49649f85A5A49", "WrappedNative": "0x6dF558093413648c0c0cC312F0c7522935DB34ba", "NeusFactory": "0x7c802EdDb67E063FB0Dbf5F1283c807B93AA317E", "NeusPair": "0x6EcF8885b0fD590b61d86BeAe0955FfC2067AB46", "NeusRouter": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3", "NeusStaking": "0x7cc41765433e9C716fDBcac039248Bc803B5F0C3"}, "vault": "0xE59c561A29Cad5ECc7371c76f768B0b2F0751529", "quoteDecimals": 18}, {"key": "hoodi", "name": "Ethereum Hoodi", "chainId": 560048, "native": "ETH", "explorer": "https://hoodi.etherscan.io", "rpc": "https://ethereum-hoodi-rpc.publicnode.com", "contracts": {"NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25", "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc", "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49", "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba", "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143", "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f", "NeusStaking": "0xD75DEdc295DC84ce69dDe698CE777B0525594d77"}, "vault": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3", "quoteDecimals": 18}, {"key": "litvm", "name": "LitVM LiteForge", "chainId": 4441, "native": "zkLTC", "explorer": "https://explorer.testnet.liteforge.zeeve.net", "rpc": "https://rpc.testnet.liteforge.zeeve.net", "contracts": {"NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25", "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc", "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49", "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba", "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143", "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f", "NeusStaking": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3"}, "vault": "0xc17Ce4248a61E81bf1f2c88F6D3c3Ec8b044C205", "quoteDecimals": 18}, {"key": "dogeos", "name": "DogeOS", "chainId": 6281971, "native": "DOGE", "explorer": "https://dogeos-testnet.l2scan.co", "rpc": "https://rpc.testnet.dogeos.com", "contracts": {"NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25", "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc", "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49", "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba", "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143", "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f", "NeusStaking": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3"}, "vault": "0xE4BB920a77c5AdA8eE62138e0b6e8DC437Bd464f", "quoteDecimals": 18}, {"key": "celoSepolia", "name": "Celo Sepolia", "chainId": 11142220, "native": "CELO", "explorer": "https://celo-sepolia.blockscout.com", "rpc": "https://forno.celo-sepolia.celo-testnet.org", "contracts": {"NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25", "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc", "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49", "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba", "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143", "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f", "NeusStaking": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3"}, "vault": "0x25ba72fec1Ce686C0ea170eC9b42DcDe7e885015", "quoteDecimals": 18}, {"key": "robinhood", "name": "Robinhood Chain Testnet", "chainId": 46630, "native": "ETH", "explorer": "https://explorer.testnet.chain.robinhood.com", "rpc": "https://rpc.testnet.chain.robinhood.com", "contracts": {"NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25", "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc", "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49", "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba", "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143", "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f", "NeusStaking": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3"}, "vault": "0x25ba72fec1Ce686C0ea170eC9b42DcDe7e885015", "quoteDecimals": 18}, {"key": "elyon", "name": "Elyon Admin Testnet", "chainId": 51516216, "native": "ELN", "explorer": "https://explorer.elyon.network", "rpc": "https://admintestnet.elyon.network/rpc", "contracts": {"NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25", "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc", "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49", "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba", "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143", "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f", "NeusStaking": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3"}, "vault": "0xb13fA5d73D89A863cA7D611c7310E44954379b12", "quoteDecimals": 18}, {"key": "arc", "name": "Arc Testnet", "chainId": 5042002, "native": "USDC", "explorer": "https://explorer.testnet.arc.io", "rpc": "https://rpc.testnet.arc.io", "contracts": {"NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25", "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc", "WrappedNative": "0x970655D215d16B5f1be23B805Ee49649f85A5A49", "NeusFactory": "0x6dF558093413648c0c0cC312F0c7522935DB34ba", "NeusPair": "0xfD191445EF1a3491Df1943bd08306d856a316143", "NeusRouter": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f", "NeusStaking": "0xAA28bd8Fc1817B4F4Bce8594d359B31989c106f3"}, "vault": "0x1Fc5Dbf8360451f8A63C5296BABc79F21d77Eac6", "quoteDecimals": 18}, {"key": "tempo", "name": "Tempo Moderato", "chainId": 42431, "native": "pathUSD", "explorer": "https://explore.testnet.tempo.xyz", "rpc": "https://rpc.moderato.tempo.xyz", "contracts": {"NEUS": "0x4D0bd81f772b980Ba7f07b6Ce8B23D71a86E4B25", "NEUSNFT": "0x0f5fd1695bcd2784dEeAdBD643e958F98e2643Dc", "WrappedNative": "0x20c0000000000000000000000000000000000000", "NeusFactory": "0x970655D215d16B5f1be23B805Ee49649f85A5A49", "NeusPair": "0x46300D6f32dC009A23Cb0A363b162747ED2916B9", "NeusRouter": "0x7c802EdDb67E063FB0Dbf5F1283c807B93AA317E", "NeusStaking": "0xf8efEB8108dB84C48b1fE4815C0BEcB3f660168f"}, "vault": "0x72BE52808C9Fe404a87657374d39A411F9A76275", "quoteDecimals": 6}];
+const $=s=>document.querySelector(s);
+function fmt(v,dec=18){try{let n=BigInt(v);let d=10n**BigInt(dec);let w=n/d,f=(n%d).toString().padStart(dec,'0').slice(0,4).replace(/0+$/,'');return w.toLocaleString('en-US')+(f?'.'+f:'')}catch(e){return '—'}}
+async function rpc(url,method,params){const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});const j=await r.json();if(j.error)throw new Error(j.error.message);return j.result}
+const addrLink=(c,a)=>`<a href="${c.explorer}/address/${a}" target="_blank" rel="noopener"><code>${a}</code></a>`;
+for(const c of CHAINS){
+  const el=document.createElement('div');el.className='card';el.id='card-'+c.key;
+  const rows=Object.entries(c.contracts).map(([k,v])=>`<tr><td>${k}</td><td>${addrLink(c,v)}</td></tr>`).join('');
+  el.innerHTML=`<h3>${c.name}</h3><div class="muted">Chain ID ${c.chainId} · native ${c.native}</div>
+  <p class="live" id="live-${c.key}">Reading live reserves…</p>
+  <table>${rows}<tr><td>Bridge vault</td><td>${addrLink(c,c.vault)}</td></tr></table>
+  <p><button data-add="${c.key}">Add NEUS to wallet</button></p>`;
+  $('#chains').appendChild(el);
+  (async()=>{
+    try{
+      const vaultCall=c.key==='tempo'
+        ? rpc(c.rpc,'eth_call',[{to:c.contracts.WrappedNative,data:'0x70a08231'+c.vault.slice(2).padStart(64,'0')},'latest'])
+        : rpc(c.rpc,'eth_getBalance',[c.vault,'latest']);
+      const [res,bal,supply]=await Promise.all([
+        rpc(c.rpc,'eth_call',[{to:c.contracts.NeusPair,data:'0x0902f1ac'},'latest']),
+        vaultCall,
+        rpc(c.rpc,'eth_call',[{to:c.contracts.NEUS,data:'0x18160ddd'},'latest'])]);
+      const r0=BigInt('0x'+res.slice(2,66)),r1=BigInt('0x'+res.slice(66,130));
+      const qd=c.key==='tempo'?6:18;
+      // reserve order depends on token sort; show both, labelled by size-agnostic pair
+      $('#live-'+c.key).innerHTML=
+        `Pair reserves: <b>${fmt(r0.toString(),18)}</b> / <b>${fmt(r1.toString(),qd)}</b> (NEUS / wrapped ${c.native}, order by token address)<br>`+
+        `Bridge vault: <b>${fmt(bal,qd)} ${c.native}</b><br>NEUS total supply: <b>${fmt(supply,18)}</b>`;
+    }catch(e){$('#live-'+c.key).textContent='Live RPC unreachable right now — contract links above still work.'}
+  })();
+}
+document.addEventListener('click',async e=>{
+  const key=e.target.dataset&&e.target.dataset.add;if(!key)return;
+  const c=CHAINS.find(x=>x.key===key);
+  if(!window.ethereum){alert('No wallet found. Add the token manually using the NEUS address on the card.');return}
+  try{
+    await window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:'0x'+c.chainId.toString(16),chainName:c.name+' (NEUS testnet)',nativeCurrency:{name:c.native,symbol:c.native,decimals:18},rpcUrls:[c.rpc],blockExplorerUrls:[c.explorer]}]});
+    await window.ethereum.request({method:'wallet_watchAsset',params:{type:'ERC20',options:{address:c.contracts.NEUS,symbol:'NEUS',decimals:18}}});
+  }catch(err){alert('Wallet declined or error: '+(err.message||err))}
+});
+$('#connect').onclick=async()=>{
+  if(!window.ethereum){$('#wallet').textContent=' No wallet detected — viewing works without one.';return}
+  try{const a=await window.ethereum.request({method:'eth_requestAccounts'});
+  $('#wallet').textContent=' Connected (read-only): '+a[0];}
+  catch(e){$('#wallet').textContent=' Connection declined.'}
+};
+</script></body></html>
